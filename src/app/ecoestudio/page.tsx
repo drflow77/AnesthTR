@@ -68,7 +68,27 @@ export default function EcoEstudioPortal() {
           </div>
         </div>
       </div>
-      
+
+      <div className="glass-card card-disabled r3" style={{ marginBottom: '14px' }}>
+        <div style={{ display: 'flex', gap: '18px', alignItems: 'center' }}>
+          <div style={{ fontSize: '24px', background: 'rgba(167, 139, 250, 0.1)', border: '1px solid rgba(167, 139, 250, 0.2)', width: '52px', height: '52px', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>🔒</div>
+          <div>
+            <h2 className="card-title">Bloqueo Femoral</h2>
+            <p className="card-desc">Nervio femoral lateral a la arteria, bajo la fascia ilíaca sobre el psoas.</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="glass-card card-disabled r3" style={{ marginBottom: '14px' }}>
+        <div style={{ display: 'flex', gap: '18px', alignItems: 'center' }}>
+          <div style={{ fontSize: '24px', background: 'rgba(244, 114, 182, 0.1)', border: '1px solid rgba(244, 114, 182, 0.2)', width: '52px', height: '52px', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>🔒</div>
+          <div>
+            <h2 className="card-title">Bloqueo Poplíteo</h2>
+            <p className="card-desc">Bifurcación del ciático en tibial y peroneo común sobre el hueco poplíteo.</p>
+          </div>
+        </div>
+      </div>
+
       <div className="glass-card card-disabled r3" style={{ marginBottom: '14px' }}>
         <div style={{ display: 'flex', gap: '18px', alignItems: 'center' }}>
           <div style={{ fontSize: '24px', background: 'rgba(245, 158, 11, 0.1)', border: '1px solid rgba(245, 158, 11, 0.2)', width: '52px', height: '52px', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>🔒</div>
