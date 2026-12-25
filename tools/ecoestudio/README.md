@@ -45,8 +45,9 @@ siguen alineados en cualquier pantalla.
 ## Mantenimiento
 
 - `template.html` — el simulador real con placeholders (`__IMG__`, `__STRUCTURES__`, …).
-  Extraído de `supraclavicular-final.html`; regenerarlo desde la plantilla reproduce el
-  original byte a byte. Toca este archivo para cambiar el motor de **todos** los bloqueos.
+  Extraído de `supraclavicular-final.html`. Toca este archivo para cambiar el motor de
+  **todos** los bloqueos. Los textos de las estructuras se muestran tal cual: si escribes
+  HTML en la explicación, se verá como texto.
 - `editor.src.html` — el editor, con `__TEMPLATE_B64__` como marcador.
 - `build.mjs` — embebe la plantilla en el editor.
 

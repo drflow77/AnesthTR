@@ -214,6 +214,31 @@ const $ = id => document.getElementById(id);
 let tt;
 function toast(msg, cls){ const t=$("toast"); t.textContent=msg; t.className="toast "+(cls||"")+" show"; clearTimeout(tt); tt=setTimeout(()=>t.className="toast",2600); }
 function escHtml(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+/* Valor de JS que se puede pegar dentro de un <script>: sin "<" no hay forma de cerrarlo. */
+function jsLit(v){
+  return JSON.stringify(v).replace(/[<\u2028\u2029]/g, c => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
+}
+/* Solo imagenes embebidas en base64: ni URLs externas ni caracteres que rompan el atributo src. */
+function isDataImage(v){
+  const head = /^data:image\/[a-z0-9.+-]+;base64,/i.exec(typeof v === "string" ? v.slice(0, 80) : "");
+  return !!head && v.length > head[0].length && !/[^A-Za-z0-9+\/=]/.test(v.slice(head[0].length));
+}
+function isColor(v){ return typeof v === "string" && /^[#\w\s(),.%\/-]+$/.test(v) && CSS.supports("color", v); }
+/* Todo lo que viene de un archivo pasa por aqui antes de entrar al editor. */
+function cleanStructures(arr){
+  const num = (v, def, min) => { const n = parseFloat(v); return isFinite(n) ? clamp(n, min, 100) : def; };
+  const used = new Set();
+  return (Array.isArray(arr) ? arr : []).filter(s => s && typeof s === "object").map(s => {
+    const tag = String(s.tag == null ? "" : s.tag), name = String(s.name == null ? "" : s.name);
+    const base = String(s.id == null ? "" : s.id).replace(/[^\w-]+/g, "_") || slug(name);
+    let id = base, n = 2;
+    while (used.has(id)) id = base + "_" + (n++);
+    used.add(id);
+    return { id, name, tag, color: isColor(s.color) ? s.color : colorFor(tag),
+             cx: num(s.cx, 50, 0), cy: num(s.cy, 50, 0), w: num(s.w, 8, 0.1), h: num(s.h, 10, 0.1),
+             exp: String(s.exp == null ? "" : s.exp), _idLocked: !!s._idLocked };
+  });
+}
 function slug(s){
   return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
     .replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,40) || "estructura";
@@ -426,6 +451,7 @@ function loadImageFile(file){
   fr.readAsDataURL(file);
 }
 function setImage(dataUrl, name){
+  if (!isDataImage(dataUrl)) { toast("Imagen no valida: tiene que venir embebida en el archivo", "err"); return false; }
   const im = new Image();
   im.onload = () => {
     st.img = dataUrl; st.imgW = im.naturalWidth; st.imgH = im.naturalHeight;
@@ -436,6 +462,7 @@ function setImage(dataUrl, name){
   };
   im.onerror = () => toast("No se pudo leer la imagen", "err");
   im.src = dataUrl;
+  return true;
 }
 function optimize(dataUrl){
   const max = parseInt($("opt").value, 10);
@@ -476,11 +503,12 @@ function buildHtml(img){
     SUB: escHtml(m.sub || ""),
     USGLBL: escHtml(m.usg || m.title || ""),
     FREQ: escHtml(m.freq || ""),
-    IMG: img,
+    IMG: escHtml(img),
     ALT: escHtml(m.alt || m.usg || m.title || "Imagen ecografica"),
     LEGEND: legendHtml(),
-    STRUCTURES: JSON.stringify(clean),
-    WINLBL: (m.win || m.title || "Bloqueo").replace(/"/g, "'")
+    STRUCTURES: jsLit(clean),
+    // la plantilla ya pone las comillas
+    WINLBL: jsLit((m.win || m.title || "Bloqueo").replace(/"/g, "'")).slice(1, -1)
   };
   return TPL.replace(/__(TITLE|H1|SUB|USGLBL|FREQ|IMG|ALT|LEGEND|STRUCTURES|WINLBL)__/g, (_, k) => vals[k]);
 }
@@ -495,7 +523,10 @@ function validate(){
   const p = [];
   if (!st.img) p.push("falta la imagen");
   if (!st.S.length) p.push("no hay estructuras");
-  st.S.forEach((s, i) => { if (!s.name) p.push("estructura #" + (i+1) + " sin nombre"); });
+  st.S.forEach((s, i) => {
+    if (!s.name) p.push("estructura #" + (i+1) + " sin nombre");
+    if (!isColor(s.color)) p.push("color no valido en " + (s.name || "estructura #" + (i+1)));
+  });
   return p;
 }
 
@@ -508,18 +539,23 @@ function importHtml(text){
     const doc = new DOMParser().parseFromString(text, "text/html");
     const img = doc.getElementById("usgImg");
     const g = (sel, attr) => { const e = doc.querySelector(sel); return e ? (attr ? e.getAttribute(attr) : e.textContent.trim()) : ""; };
-    st.S = arr.map(s => ({ id:s.id, name:s.name, tag:s.tag, color:s.color, cx:s.cx, cy:s.cy, w:s.w, h:s.h, exp:s.exp, _idLocked:true }));
+    const mW = text.match(/winSub"\)\.textContent="((?:[^"\\]|\\.)*?):\s*"/);
+    let win = mW ? mW[1] : "";
+    try { win = JSON.parse('"' + win + '"'); } catch (e){ /* texto sin escapar de un simulador viejo */ }
+    st.S = cleanStructures(arr).map(s => Object.assign(s, { _idLocked:true }));
     st.meta = {
       title: (doc.title || "").replace(/\s*\|\s*EcoStudio.*$/i, "").trim(),
       h1: g(".block-title h1"), sub: g(".block-title p"),
       usg: g(".usg-lbl"), freq: g(".usg-freq"),
-      win: (text.match(/winSub"\)\.textContent="([^"]*?):\s*"/) || [,""])[1],
+      win,
       file: "", alt: img ? (img.getAttribute("alt") || "") : ""
     };
     st.sel = st.S.length ? 0 : null;
     Object.keys(st.meta).forEach(k => { const el = $("m" + k.charAt(0).toUpperCase() + k.slice(1)); if (el) el.value = st.meta[k]; });
-    if (img && img.getAttribute("src")) setImage(img.getAttribute("src"), "importada");
-    else renderAll();
+    if (img && img.getAttribute("src") && !setImage(img.getAttribute("src"), "importada")){
+      st.img = null; renderAll(); return;
+    }
+    renderAll();
     toast("Importado: " + st.S.length + " estructuras", "ok");
   } catch (err){ toast("No se pudo importar: " + err.message, "err"); }
 }
@@ -530,11 +566,14 @@ function save(){
   catch (e){ /* la imagen puede exceder la cuota; no es critico */ }
 }
 function loadState(o){
-  st.meta = Object.assign(st.meta, o.meta || {});
-  st.S = o.S || []; st.sel = st.S.length ? 0 : null;
+  const meta = o.meta || {};
+  Object.keys(st.meta).forEach(k => { if (Object.hasOwn(meta, k)) st.meta[k] = String(meta[k] == null ? "" : meta[k]); });
+  st.S = cleanStructures(o.S); st.sel = st.S.length ? 0 : null;
   Object.keys(st.meta).forEach(k => { const el = $("m" + k.charAt(0).toUpperCase() + k.slice(1)); if (el) el.value = st.meta[k]; });
   $("fileTag").textContent = st.meta.file || "sin proyecto";
-  if (o.img) setImage(o.img, "guardada"); else renderAll();
+  if (o.img && !setImage(o.img, "guardada")) st.img = null;
+  renderAll();
+  return !o.img || isDataImage(o.img);
 }
 
 /* ---------- botones ---------- */
@@ -573,7 +612,7 @@ $("fileImg").onchange  = e => { loadImageFile(e.target.files[0]); e.target.value
 $("fileHtml").onchange = e => { const f = e.target.files[0]; if (f) f.text().then(importHtml); e.target.value = ""; };
 $("fileJson").onchange = e => {
   const f = e.target.files[0];
-  if (f) f.text().then(t => { try { loadState(JSON.parse(t)); toast("Proyecto abierto", "ok"); } catch (err){ toast("JSON invalido", "err"); } });
+  if (f) f.text().then(t => { try { if (loadState(JSON.parse(t))) toast("Proyecto abierto", "ok"); } catch (err){ toast("JSON invalido", "err"); } });
   e.target.value = "";
 };
 
