@@ -1,4 +1,11 @@
 import Link from 'next/link';
+import { DESCRIPCION_SITIO, TITULO_SITIO, metadatosDePagina } from './metadatos';
+
+export const metadata = metadatosDePagina({
+  ruta: '/',
+  titulo: TITULO_SITIO,
+  descripcion: DESCRIPCION_SITIO,
+});
 
 export default function Home() {
   return (
@@ -15,7 +22,7 @@ export default function Home() {
         </div>
         <div className="hero-stats">
           <div className="stat-pill">
-            <span className="stat-num">9</span>
+            <span className="stat-num">11</span>
             <span className="stat-label">Módulos</span>
           </div>
           <div className="stat-divider" />
@@ -31,33 +38,36 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ROPICALC — producto hermano */}
-      <a
-        href="https://ropicalc.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="glass-card card-link ropi-banner"
-      >
-        <div className="card-icon-wrap ropi-icon">
-          <img src="/ropicalc-icon.png" alt="" width={48} height={48} />
+      {/* ROPICALC — producto hermano. En iPhone se usa la web app mientras sale en App Store. */}
+      <section className="ropi-qr" aria-labelledby="ropi-qr-title">
+        <h2 id="ropi-qr-title" className="ropi-qr-title">Lleva RopiCalc en tu teléfono</h2>
+        <div className="ropi-qr-list">
+          <a
+            href="https://play.google.com/store/apps/details?id=com.davidflores.ropicalculator"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ropi-qr-item"
+          >
+            <img src="/ropicalc-qr-android.svg" alt="Código QR de RopiCalc en Google Play" width={116} height={116} />
+            <span className="ropi-qr-text">
+              <strong>Android</strong>
+              <span>Google Play</span>
+            </span>
+          </a>
+          <a
+            href="https://app.ropicalc.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ropi-qr-item"
+          >
+            <img src="/ropicalc-qr-pwa.svg" alt="Código QR de la web app de RopiCalc" width={116} height={116} />
+            <span className="ropi-qr-text">
+              <strong>iPhone</strong>
+              <span>Web app, sin instalar</span>
+            </span>
+          </a>
         </div>
-        <div className="card-body">
-          <div className="card-header">
-            <span className="card-grade ropi-tag">Otra herramienta de Medicode</span>
-            <span className="card-status active">Activo</span>
-          </div>
-          <h2 className="card-title">RopiCalc — 18 calculadoras clínicas</h2>
-          <p className="card-desc">Ropivacaína, dosis pediátrica, ASA, Caprini, función renal y más. Funciona sin internet.</p>
-          <div className="card-meta">
-            <span>🧮 18 calculadoras</span>
-            <span>📴 Offline</span>
-            <span>📱 Web app</span>
-          </div>
-        </div>
-        <div className="card-arrow">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M14 6H8M14 6v6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-        </div>
-      </a>
+      </section>
 
       {/* TRIVIA */}
       <div className="section-label">Trivia general</div>
@@ -134,8 +144,33 @@ export default function Home() {
         </div>
       </div>
 
-      {/* OPIOIDES */}
+      {/* FARMACOLOGÍA */}
       <div className="section-label">Farmacología · Módulos temáticos</div>
+
+      {/* PROPOFOL & DEXMEDETOMIDINA */}
+      <Link href="/propofol-dexmedetomidina" className="glass-card card-link" style={{ borderColor: 'rgba(56,189,248,0.3)', marginBottom: '14px' }}>
+        <div className="card-icon-wrap" style={{ background: 'linear-gradient(135deg, rgba(56,189,248,0.2), rgba(167,139,250,0.2))', color: '#38bdf8' }}>
+          🧠
+        </div>
+        <div className="card-body">
+          <div className="card-header">
+            <span className="card-grade" style={{ background: 'rgba(56,189,248,0.15)', color: '#38bdf8', border: '1px solid rgba(56,189,248,0.3)' }}>
+              Examen ENARM TR
+            </span>
+            <span className="card-status active">Activo</span>
+          </div>
+          <h2 className="card-title">Propofol & Dexmedetomidina — Examen Interactivo</h2>
+          <p className="card-desc">26 preguntas (13 y 13) estilo ENARM TR: receptores GABA-A y alfa-2, modulación NMDA, toxicidad/PRIS, farmacocinética contextual y evidencia 2021-2026.</p>
+          <div className="card-meta">
+            <span>📝 26 preguntas</span>
+            <span>📚 Con bibliografía</span>
+            <span>🎯 Modo Repaso & Examen</span>
+          </div>
+        </div>
+        <div className="card-arrow">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 4l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+        </div>
+      </Link>
 
       <Link href="/opioides" className="glass-card card-link opioides">
         <div className="card-icon-wrap opioides-icon">💊</div>
@@ -150,6 +185,29 @@ export default function Home() {
             <span>📝 Quiz 15 preguntas</span>
             <span>🎡 Ruleta</span>
             <span>🔤 Crucigrama</span>
+          </div>
+        </div>
+        <div className="card-arrow">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 4l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+        </div>
+      </Link>
+
+      {/* MODO DE APRENDIZAJE */}
+      <div className="section-label">Modo de aprendizaje</div>
+
+      <Link href="/plexo-lumbosacro" className="glass-card card-link plexo">
+        <div className="card-icon-wrap plexo-icon">🦵</div>
+        <div className="card-body">
+          <div className="card-header">
+            <span className="card-grade plexo-tag">Anatomía</span>
+            <span className="card-status active">Activo</span>
+          </div>
+          <h2 className="card-title">Plexo Lumbosacro</h2>
+          <p className="card-desc">Mapa interactivo de la columna al pie. Aprende por dónde sale cada nervio, qué mueve, qué siente y cómo se relaciona con los bloqueos.</p>
+          <div className="card-meta">
+            <span>🗺️ 13 nervios</span>
+            <span>👣 Recorrido guiado</span>
+            <span>🎯 Práctica con casos</span>
           </div>
         </div>
         <div className="card-arrow">

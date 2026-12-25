@@ -1,10 +1,11 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
+import { metadatosDePagina } from '../metadatos';
 
-export const metadata: Metadata = {
-  title: 'Opioides — Farmacología y Simuladores para Anestesiología | AnesthTR',
-  description: 'Domina la farmacología de opioides para el ENARM: receptores, farmacocinética, efectos adversos y casos clínicos. Cuestionario, crucigrama y ruleta interactiva.',
-};
+export const metadata = metadatosDePagina({
+  ruta: '/opioides',
+  titulo: 'Opioides — Farmacología y Simuladores para Anestesiología | AnesthTR',
+  descripcion: 'Domina la farmacología de opioides para el ENARM: receptores, farmacocinética, efectos adversos y casos clínicos. Cuestionario, crucigrama y ruleta interactiva.',
+});
 
 export default function OpioidesHub() {
   return (

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans } from "next/font/google";
+import { DESCRIPCION_SITIO, TITULO_SITIO } from "./metadatos";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -51,11 +52,10 @@ const jsonLd = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://anesthtr.medicode-solutions.com"),
-  title: "AnesthTR — Evaluaciones de Anestesiología",
-  description: "Portal interactivo de simuladores y evaluaciones para Anestesiología. Desarrollado por Medicode Solutions.",
-  alternates: {
-    canonical: "/",
-  },
+  title: TITULO_SITIO,
+  description: DESCRIPCION_SITIO,
+  // Sin `alternates.canonical` ni `openGraph.url`: los heredarían todas las
+  // páginas. Cada una declara los suyos con metadatosDePagina().
   applicationName: "AnesthTR",
   keywords: [
     "AnesthTR",
@@ -69,16 +69,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "AnesthTR",
     locale: "es_MX",
-    url: "/",
-    title: "AnesthTR — Evaluaciones de Anestesiología",
-    description:
-      "Portal interactivo de simuladores y evaluaciones para Anestesiología. Desarrollado por Medicode Solutions.",
+    title: TITULO_SITIO,
+    description: DESCRIPCION_SITIO,
   },
   twitter: {
     card: "summary_large_image",
-    title: "AnesthTR — Evaluaciones de Anestesiología",
-    description:
-      "Portal interactivo de simuladores y evaluaciones para Anestesiología. Desarrollado por Medicode Solutions.",
+    title: TITULO_SITIO,
+    description: DESCRIPCION_SITIO,
   },
   appleWebApp: {
     capable: true,

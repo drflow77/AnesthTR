@@ -10,6 +10,8 @@ const routes: Array<[string, number, MetadataRoute.Sitemap[number]["changeFreque
   ["/r1", 0.8, "monthly"],
   ["/r2", 0.8, "monthly"],
   ["/opioides", 0.8, "monthly"],
+  ["/propofol-dexmedetomidina", 0.8, "monthly"],
+  ["/plexo-lumbosacro", 0.8, "monthly"],
   ["/ecoestudio", 0.8, "monthly"],
   ["/anafilaxia", 0.8, "monthly"],
   ["/cefalea-post-puncion", 0.8, "monthly"],

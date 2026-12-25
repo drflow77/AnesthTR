@@ -1,10 +1,11 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
+import { metadatosDePagina } from '../metadatos';
 
-export const metadata: Metadata = {
-  title: 'R1 — Vía Aérea, Evaluación Preanestésica y Anestésicos Locales | AnesthTR',
-  description: 'Simuladores para R1 de anestesiología: escalas de vía aérea, Cormack-Lehane, clasificación ASA, Caprini, valoración preanestésica y farmacología de anestésicos locales.',
-};
+export const metadata = metadatosDePagina({
+  ruta: '/r1',
+  titulo: 'R1 — Vía Aérea, Evaluación Preanestésica y Anestésicos Locales | AnesthTR',
+  descripcion: 'Simuladores para R1 de anestesiología: escalas de vía aérea, Cormack-Lehane, clasificación ASA, Caprini, valoración preanestésica y farmacología de anestésicos locales.',
+});
 
 export default function R1Portal() {
   return (

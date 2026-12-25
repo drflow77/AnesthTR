@@ -22,8 +22,9 @@
   --ai-glow: rgba(167, 139, 250, 0.4);
   --opioides: #ff6b35;
   --opioides-glow: rgba(255, 107, 53, 0.4);
+  --plexo: #ffb454;
+  --plexo-glow: rgba(255, 180, 84, 0.35);
   --ropi: #38f5c4;
-  --ropi-glow: rgba(56, 245, 196, 0.4);
 
   --text: #f1f5f9;
   --text-secondary: #94a3b8;
@@ -320,6 +321,7 @@ a { text-decoration: none; color: inherit; }
 .card-link.sim { border-left: 4px solid var(--sim); }
 .card-link.ai-card { border-left: 4px solid var(--ai); }
 .card-link.opioides { border-left: 4px solid var(--opioides); }
+.card-link.plexo { border-left: 4px solid var(--plexo); }
 .card-disabled { border-left: 4px solid var(--r3); }
 
 /* Hover states */
@@ -336,6 +338,7 @@ a { text-decoration: none; color: inherit; }
 .card-link.sim:hover { border-color: rgba(249, 115, 22, 0.5); box-shadow: 0 12px 40px -8px var(--sim-glow); }
 .card-link.ai-card:hover { border-color: rgba(167, 139, 250, 0.5); box-shadow: 0 12px 40px -8px var(--ai-glow); }
 .card-link.opioides:hover { border-color: rgba(255, 107, 53, 0.5); box-shadow: 0 12px 40px -8px var(--opioides-glow); }
+.card-link.plexo:hover { border-color: rgba(255, 180, 84, 0.5); box-shadow: 0 12px 40px -8px var(--plexo-glow); }
 
 /* ═══ CARD ICON ═══ */
 .card-icon-wrap {
@@ -359,25 +362,26 @@ a { text-decoration: none; color: inherit; }
 .sim-icon { background: rgba(249, 115, 22, 0.12); border: 1px solid rgba(249, 115, 22, 0.2); }
 .ai-icon { background: rgba(167, 139, 250, 0.12); border: 1px solid rgba(167, 139, 250, 0.2); }
 .opioides-icon { background: rgba(255, 107, 53, 0.12); border: 1px solid rgba(255, 107, 53, 0.2); }
-.ropi-icon {
-  background: #fafaf9;
-  border: 1px solid rgba(56, 245, 196, 0.25);
-  padding: 0;
-  overflow: hidden;
-}
-.ropi-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.plexo-icon { background: rgba(255, 180, 84, 0.12); border: 1px solid rgba(255, 180, 84, 0.2); }
 
-/* ═══ BANNER ROPICALC (producto hermano, no un módulo de AnesthTR) ═══ */
-.ropi-banner {
-  border-left: 4px solid var(--ropi);
+/* ═══ QR DE ROPICALC (producto hermano, no un módulo de AnesthTR) ═══ */
+.ropi-qr {
+  padding: 18px 20px 20px;
+  border: 1px solid rgba(56, 245, 196, 0.22);
+  border-radius: 16px;
   background: linear-gradient(120deg, rgba(56, 245, 196, 0.07), var(--surface) 55%);
 }
-.ropi-banner:hover {
-  border-color: rgba(56, 245, 196, 0.5);
-  box-shadow: 0 12px 40px -8px var(--ropi-glow);
-  background: linear-gradient(120deg, rgba(56, 245, 196, 0.11), rgba(15, 23, 42, 0.8) 55%);
+.ropi-qr-title { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+.ropi-qr-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ropi-qr-item { display: flex; align-items: center; gap: 14px; border-radius: 12px; }
+.ropi-qr-item img { flex-shrink: 0; border-radius: 10px; display: block; }
+.ropi-qr-item:focus-visible { outline: 2px solid var(--ropi); outline-offset: 4px; }
+.ropi-qr-text { display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.4; color: var(--text-secondary); }
+.ropi-qr-text strong { font-size: 16px; color: var(--text); }
+.ropi-qr-item:hover strong { color: var(--ropi); }
+@media (max-width: 600px) {
+  .ropi-qr-item { flex-direction: column; text-align: center; gap: 10px; }
 }
-.ropi-tag { background: rgba(56, 245, 196, 0.12); color: var(--ropi); }
 
 /* ═══ CARD BODY ═══ */
 .card-body { flex: 1; min-width: 0; }
@@ -406,6 +410,7 @@ a { text-decoration: none; color: inherit; }
 .sim-tag { background: rgba(249, 115, 22, 0.12); color: var(--sim); }
 .ai-tag { background: rgba(167, 139, 250, 0.12); color: var(--ai); }
 .opioides-tag { background: rgba(255, 107, 53, 0.12); color: var(--opioides); }
+.plexo-tag { background: rgba(255, 180, 84, 0.12); color: var(--plexo); }
 
 .card-status {
   font-size: 10px;
